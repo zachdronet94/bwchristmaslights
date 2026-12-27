@@ -68,3 +68,6 @@ header{border-bottom:1px solid #e6cf9f59}.facts{border-top:1px solid #e6cf9f59}.
 .qf .btn{width:100%;border:0;cursor:pointer;font-family:inherit;font-size:18px;min-height:60px;margin-top:26px}.qf .btn:disabled{opacity:.6;cursor:wait}.qerr{margin:20px 0 0;color:#ffb3a3;font-weight:500}.qalt{margin:18px 0 0;font-size:15px;color:#c9c4b8}.qband a:not(.btn){color:#e6cf9f}
 .qok:focus{outline:0}.qok h2,.qside h2,.qside h3{color:#fff}.qok p{margin-top:14px}.qside h2{font-size:clamp(28px,2.6vw,36px)}.qside h3{margin-top:34px}.qside p{margin-top:10px;color:#d6d1c5}
 @media(max-width:860px){.qwrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.qg{grid-template-columns:minmax(0,1fr)}.qf{border-radius:22px}.chip span{padding:8px 18px}}
+
+.qband{padding-block:clamp(20px,3vw,44px) clamp(48px,7vw,96px)}.qf h1{font-size:clamp(32px,3.4vw,46px);line-height:1.1;margin:0 0 22px;color:#fff}.qf fieldset{margin-bottom:22px}@media(min-width:861px){.qf{padding:36px 44px 40px}}
+.work .whole img{height:auto;aspect-ratio:auto}
