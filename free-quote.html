@@ -29,7 +29,7 @@
 <div class="f"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div>
 <div class="f"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
 <div class="f w"><label for="q-email">Email</label><input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
-<div class="f w"><label for="q-street">Street Address</label><input id="q-street" name="street" autocomplete="street-address" required></div>
+<div class="f w adr"><label for="q-street">Street Address</label><input id="q-street" name="street" autocomplete="address-line1" placeholder="Start typing and pick your address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" required><ul class="sug" id="q-list" role="listbox" aria-label="Matching addresses" hidden></ul></div>
 <div class="f"><label for="q-town">Town</label><input id="q-town" name="town" autocomplete="address-level2" required></div>
 <div class="f"><label for="q-zip">ZIP Code</label><input id="q-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" required></div>
 <div class="f w"><label for="q-msg">Anything We Should Know? <small>Optional</small></label><textarea id="q-msg" name="msg" rows="4" placeholder="Rooflines, trees, a date you have in mind"></textarea></div>
@@ -62,6 +62,25 @@ function done(good,m){if(good&&!b.classList.contains('full')){b.classList.add('f
 var x=new XMLHttpRequest();x.open('POST','https://www.markate.com/api/v1/pros/widgets/contact/save/cc11ce2d-8c4c-4a3f-8f0e-89fc176fa6ae');x.timeout=20000;
 x.setRequestHeader('Content-Type','application/x-www-form-urlencoded');x.setRequestHeader('X-Requested-With','XMLHttpRequest');
 x.onload=function(){var r={};try{r=JSON.parse(x.responseText)}catch(_){}done(r.response==='OK')};x.onerror=x.ontimeout=function(){done(false)};x.send(p.toString())});})();
+</script>
+<script>
+/* Address lookup: State of Maryland's public address service. If it is ever down, people just type as normal. */
+(function(){var i=document.getElementById('q-street'),l=document.getElementById('q-list'),town=document.getElementById('q-town'),zip=document.getElementById('q-zip'),t,n=0,at=-1,items=[],got=null;
+var U='https://mdgeodata.md.gov/imap/rest/services/GeocodeServices/MD_MultiroleLocator/GeocodeServer/suggest?f=json&maxSuggestions=12&text=';
+function shut(){l.hidden=true;at=-1;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant')}
+function mark(k){at=k;[].forEach.call(l.children,function(c,x){c.setAttribute('aria-selected',x===k)});if(k>-1)i.setAttribute('aria-activedescendant',l.children[k].id);else i.removeAttribute('aria-activedescendant')}
+function pick(k){var a=items[k];n++;clearTimeout(t);i.value=a[0];town.value=a[1];zip.value=a[2];got=a;[i,town,zip].forEach(function(e){e.removeAttribute('aria-invalid')});shut();
+  var next=[].filter.call(document.querySelectorAll('#q-name,#q-phone,#q-email'),function(e){return !e.value})[0]||document.getElementById('q-msg');if(matchMedia('(pointer:fine)').matches)next.focus();else i.blur()}
+function draw(r,road){items=[];var seen={},num=(/^\d+\S*/.exec(i.value.trim())||[''])[0];(r.suggestions||[]).forEach(function(s){var m=/^([^,]+), ([^,]+), (?:MD|Maryland), (\d{5})$/i.exec((s.text||'').replace(/ \([^)]*\)/g,''));if(!m)return;if(!/^\d+[A-Z]?(?: 1\/2)? /i.test(m[1])){if(!road)return;m[1]=num+' '+m[1]}var k=(m[1]+m[2]+m[3]).toLowerCase();if(seen[k]||items.length>4)return;seen[k]=1;items.push([m[1],m[2],m[3]])});
+  if(!items.length&&!road)return draw(r,true);
+  l.textContent='';items.forEach(function(a,k){var e=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');e.id='q-opt'+k;e.setAttribute('role','option');b.textContent=a[0];s.textContent=a[1]+', MD '+a[2];e.appendChild(b);e.appendChild(s);
+    e.addEventListener('mousedown',function(v){v.preventDefault()});e.addEventListener('click',function(){pick(k)});l.appendChild(e)});
+  if(items.length&&document.activeElement===i){l.hidden=false;at=-1;i.setAttribute('aria-expanded','true')}else shut()}
+i.addEventListener('input',function(){clearTimeout(t);var v=i.value.trim(),me=++n;if(got){if(town.value===got[1])town.value='';if(zip.value===got[2])zip.value='';got=null}if(!/^\d+\S*\s+\S/.test(v))return shut();i.setAttribute('autocomplete','off');
+  t=setTimeout(function(){fetch(U+encodeURIComponent(v),{referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(r){if(me===n)draw(r)}).catch(function(){if(me===n)shut()})},160)});
+i.addEventListener('keydown',function(e){if(l.hidden)return;var c=items.length;if(e.key==='ArrowDown'){e.preventDefault();mark((at+1)%c)}else if(e.key==='ArrowUp'){e.preventDefault();mark((at+c-(at<0?0:1))%c)}else if(e.key==='Enter'){e.preventDefault();pick(at<0?0:at)}else if(e.key==='Escape')shut()});
+i.addEventListener('blur',function(){n++;clearTimeout(t);setTimeout(shut,120)});
+})();
 </script>
 
 </main>
