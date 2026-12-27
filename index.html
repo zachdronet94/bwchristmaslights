@@ -1,190 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Baltimore Washington Christmas Lighting | Christmas Light Installation</title>
-<meta name="description" content="Professional Christmas, Halloween, and holiday light installation for homes and businesses between Washington, D.C. and Baltimore. Free quotes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0f2a1f;--bg2:#153627;--ink:#f6f1e7;--mute:#b9c7bb;--red:#d63a34;--gold:#f0b94a;--line:#2b4d3b;--card:#173a2a;
---serif:"Young Serif",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2a1f}}
-@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#0f2a1f}}
-*,*:before,*:after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 18px/1.1 var(--serif)}
-.logo i{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-size:17px;border:2px dashed var(--gold)}
-nav{display:flex;gap:20px;font-size:15px;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--mute)}nav a:hover,nav a:focus-visible{color:var(--gold)}
-.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:6px;padding:13px 22px;font:700 16px var(--sans);text-decoration:none;cursor:pointer}
-.btn:hover,.btn:focus-visible{background:#e5473f;outline:2px solid var(--gold);outline-offset:2px}
-.lights{display:flex;justify-content:space-between;padding:0 4px;margin-top:6px;border-top:2px solid #0a1a13}
-.lights b{width:14px;height:22px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:-1px;opacity:.35;animation:on .5s forwards}
-.lights b:nth-child(4n+1){background:var(--red)}.lights b:nth-child(4n+2){background:var(--gold)}
-.lights b:nth-child(4n+3){background:#3fae6a}.lights b:nth-child(4n){background:#f6f1e7}
-@keyframes on{to{opacity:1;box-shadow:0 0 14px currentColor}}
-.lights b:nth-child(4n+1){color:var(--red)}.lights b:nth-child(4n+2){color:var(--gold)}.lights b:nth-child(4n+3){color:#3fae6a}.lights b:nth-child(4n){color:#f6f1e7}
-.hero{padding:64px 0 72px;max-width:760px}
-h1{font:400 clamp(38px,7vw,64px)/1.05 var(--serif);margin:0 0 20px}
-.hero p{font-size:19px;color:var(--mute);margin:0 0 28px;max-width:56ch}
-.hero small{display:block;margin-top:14px;color:var(--mute);font-size:14px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font:400 clamp(28px,4vw,38px)/1.15 var(--serif);margin:0 0 12px}
-.lead{color:var(--mute);max-width:60ch;margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.svc{background:var(--card);padding:20px;border-radius:10px;border-left:4px solid var(--gold)}
-.svc:nth-child(even){border-left-color:var(--red)}
-.svc h3{font:700 18px var(--sans);margin:0 0 6px}.svc p{margin:0;color:var(--mute);font-size:15px}
-.towns{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
-.towns li{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px}
-.towns li.c{border-color:var(--gold);color:var(--gold)}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-blockquote{margin:0;background:var(--bg2);padding:22px;border-radius:10px}
-blockquote p{margin:0 0 12px;font-family:var(--serif);font-size:18px;line-height:1.45}
-blockquote cite{font-style:normal;color:var(--mute);font-size:14px}
-blockquote p.long{font-size:16px}
-.note{color:var(--gold);font-size:14px;margin-top:16px}
-.quote{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start}
-@media(max-width:760px){.quote{grid-template-columns:1fr}}
-.card{background:#f6f1e7;padding:14px;border-radius:12px;border-top:5px solid var(--red);box-shadow:0 0 0 1px var(--gold)}
-.quote>div:first-child{position:sticky;top:20px}
-label{display:grid;gap:5px;font-size:14px;font-weight:500}
-input,textarea{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:11px 12px}
-input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-#ok{display:none;background:#1f5a3a;padding:14px;border-radius:6px}
-.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.posts a{background:var(--card);padding:20px;border-radius:10px;text-decoration:none}
-.posts a:hover{outline:1px solid var(--gold)}.posts span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
-footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--mute);font-size:15px}
-footer .wrap{display:grid;gap:8px}
-footer a{color:var(--gold)}
-@media(prefers-reduced-motion:reduce){.lights b{animation:none;opacity:1}}
-
-body{background:radial-gradient(ellipse 80% 50% at 50% -5%,#2a7a4b 0,transparent 70%),radial-gradient(circle at 90% 30%,#3a1a1a55 0,transparent 40%),var(--bg)}
-section{border-top:0;position:relative}
-section:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#f6f1e7 14px 28px);opacity:.9}
-.lights b{width:18px;height:28px}
-.gl{color:var(--gold);text-shadow:0 0 22px #f0b94a88}
-h2:after{content:"❄ ✦ ❄";display:block;color:var(--gold);font:400 14px var(--sans);letter-spacing:.5em;margin-top:8px}
-.btn{box-shadow:0 0 0 2px var(--gold),0 6px 22px #d63a3477}
-.svc{box-shadow:0 4px 18px #0006}
-.svc h3{font-size:19px}
-.towns li:hover{background:var(--red);border-color:var(--red)}
-.st{color:var(--gold);letter-spacing:3px;margin-bottom:8px}
-.orn{text-align:center;font-size:26px;letter-spacing:10px;padding:26px 0 10px}
-footer{border-top:0}
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
-.snow i{position:absolute;top:-24px;color:#fff;font-style:normal;animation:fall linear infinite}
-@keyframes fall{to{transform:translate3d(var(--dx,30px),105vh,0) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}}
-</style>
-</head>
-<body>
-<div class="snow" aria-hidden="true"></div>
-<div class="wrap">
-<header>
-  <a class="logo" href="#top"><i aria-hidden="true">✦</i><span>Baltimore Washington<br>Christmas Lighting</span></a>
-  <nav aria-label="Main"><a href="#services">Services</a><a href="#holidays">Holidays</a><a href="#areas">Areas</a><a href="#reviews">Reviews</a><a href="#blog">Blog</a><a href="#quote">Free quote</a></nav>
-</header>
-</div>
-<div class="lights" id="strand" aria-hidden="true"></div>
-
-<main id="top">
-<div class="wrap">
-  <div class="hero">
-    <h1><span class="gl">Christmas lights</span> hung, lit, and taken down for you.</h1>
-    <p>Professional Christmas light installation for homes and businesses from Washington, D.C. to Baltimore. We hang it, maintain it, and remove it after the season.</p>
-    <a class="btn" href="#quote">Get a free quote</a>
-    <small>Installation and takedown are included in every job.</small>
-  </div>
-</div>
-
-<section id="services"><div class="wrap">
-  <h2>What we hang</h2>
-  <p class="lead">One crew handles the whole display, from a single roofline to a full property.</p>
-  <div class="grid">
-    <div class="svc"><h3>🏠 Rooflines</h3><p>Clean, straight runs along eaves, gutters, and peaks.</p></div>
-    <div class="svc"><h3>🌲 Trees and shrubs</h3><p>Wrapped trunks, draped canopies, and lit bushes.</p></div>
-    <div class="svc"><h3>🎀 Wreaths and garland</h3><p>Front doors, railings, windows, and porch columns.</p></div>
-    <div class="svc"><h3>✨ Full displays</h3><p>Custom layouts for larger homes and properties.</p></div>
-    <div class="svc"><h3>🏢 Commercial lighting</h3><p>Storefronts, offices, and business properties.</p></div>
-  </div>
-</div></section>
-
-<section id="holidays"><div class="wrap">
-  <h2>Not just Christmas</h2>
-  <p class="lead">We hang lights for other holidays too, for homes and businesses alike.</p>
-  <div class="grid">
-    <div class="svc" style="border-left-color:#ff8a1f"><h3>🎃 Halloween lighting</h3><p>Orange, purple, and spooky glows for yards, rooflines, and storefronts.</p></div>
-    <div class="svc"><h3>🎆 Other holidays</h3><p>Tell us the holiday and the look you want, and we will design and install it.</p></div>
-    <div class="svc"><h3>🏠 Residential</h3><p>Homes, from a single roofline to a full property.</p></div>
-    <div class="svc"><h3>🏢 Commercial</h3><p>Storefronts, offices, and business properties.</p></div>
-  </div>
-</div></section>
-
-<section id="areas"><div class="wrap">
-  <h2>Where we work</h2>
-  <p class="lead">Homes across the Washington and Baltimore corridor, and businesses in Baltimore City. Each area will get its own page.</p>
-  <ul class="towns">
-    <li class="c">Baltimore City (commercial)</li><li>Bethesda</li><li>Annapolis</li><li>Columbia</li><li>Towson</li>
-    <li>Severna Park</li><li>Pasadena</li><li>Upper Marlboro</li><li>Bowie</li><li>Davidsonville</li>
-  </ul>
-</div></section>
-
-<section id="reviews"><div class="wrap">
-  <h2>What customers say about working with Zach</h2>
-  <p class="lead">From customers of Back In Time Pressure Washing, our sister company.</p>
-  <div class="quotes">
-    <blockquote><div class="st">★★★★★</div><p>“Very responsive and detail oriented. Would definitely recommend.”</p><cite>Customer of Back In Time Pressure Washing</cite></blockquote>
-    <blockquote><div class="st">★★★★★</div><p>“Showed up on time, completed work in a timely manner. Very friendly, easy to schedule and very satisfied with the work.”</p><cite>Customer of Back In Time Pressure Washing</cite></blockquote>
-    <blockquote><div class="st">★★★★★</div><p class="long">“Excellent experience from start to finish! Zach was very responsive and provided a clear explanation of what to expect. He was understanding of my concerns with my garden. The service tech, Jake, confirmed everything before he started and did an excellent job. He took great care of my property and even started out back since I had mentioned we were leaving shortly. So impressed by this service team!”</p><cite>Customer of Back In Time Pressure Washing</cite></blockquote>
-    <blockquote><div class="st">★★★★★</div><p>“Incredible job. Had our house done early to take advantage of the early discount and I am glad that I did. Can’t wait to show off our home during Christmas season. I’ve never seen my home so beautiful at night.”</p><cite>Customer of Back In Time Pressure Washing</cite></blockquote>
-  </div>
-</div></section>
-
-<section id="quote"><div class="wrap quote">
-  <div>
-    <h2>Get your free quote</h2>
-    <p class="lead">Tell us about your property and we will call you to set up your quote. There is no set price list because every home is different.</p>
-    <p class="lead">We accept all forms of payment.</p>
-  </div>
-  <div class="card"><iframe id="markate-widget-contact-iframe" src="https://www.markate.com/public/widget/contact?id=62a9daedbe63393b1833e8589c5c2a12:85928:ac1d4fe7" width="100%" height="1800" scrolling="no" frameborder="0" allowTransparency="true" style="border:none;overflow:hidden" title="Request a free quote"></iframe></div>
-</div></section>
-
-<section id="blog"><div class="wrap">
-  <h2>Lighting tips and ideas</h2>
-  <p class="lead">Two new posts a month once the season ramps up.</p>
-  <div class="posts">
-    <a href="#blog">When to book your Christmas light installation<span>Sample post</span></a>
-    <a href="#blog">How to care for your lights through the season<span>Sample post</span></a>
-  </div>
-</div></section>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Permanent Outdoor Lighting | Baltimore & Washington, D.C.</title>
+<meta name="description" content="Elegant permanent outdoor lighting and holiday displays for homes, businesses and communities from Baltimore to the Washington suburbs. Free quotes.">
+<link rel="canonical" href="https://www.bwchristmaslights.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Baltimore Washington Christmas Lights"><meta property="og:title" content="Permanent Outdoor Lighting | Baltimore & Washington, D.C."><meta property="og:description" content="Elegant permanent outdoor lighting and holiday displays for homes, businesses and communities from Baltimore to the Washington suburbs. Free quotes."><meta property="og:url" content="https://www.bwchristmaslights.com/"><meta property="og:image" content="https://www.bwchristmaslights.com/images/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<link rel="preload" as="image" href="images/warm-white-roofline-and-porch.jpg" imagesrcset="images/warm-white-roofline-and-porch-900.jpg 900w, images/warm-white-roofline-and-porch.jpg 2000w" imagesizes="(max-width:760px) 100vw, 74vw">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.bwchristmaslights.com/#business", "name": "Baltimore Washington Christmas Lights", "url": "https://www.bwchristmaslights.com/", "telephone": "+14102107421", "email": "BWChristmasLights@gmail.com", "image": "https://www.bwchristmaslights.com/images/share.jpg", "description": "Elegant permanent outdoor lighting and holiday displays for homes, businesses and communities from Baltimore to the Washington suburbs. Free quotes.", "areaServed": [{"@type": "City", "name": "Severna Park, MD"}, {"@type": "City", "name": "Upper Marlboro, MD"}, {"@type": "City", "name": "Bowie, MD"}, {"@type": "City", "name": "Annapolis, MD"}, {"@type": "City", "name": "Pasadena, MD"}, {"@type": "City", "name": "Columbia, MD"}, {"@type": "City", "name": "Glen Burnie, MD"}, {"@type": "City", "name": "Baltimore, MD"}, {"@type": "City", "name": "Davidsonville, MD"}, {"@type": "City", "name": "Towson, MD"}, {"@type": "City", "name": "Bethesda, MD"}], "founder": [{"@type": "Person", "name": "Zachary Dronet"}, {"@type": "Person", "name": "Ian Dukehart"}], "paymentAccepted": "Cash, Check, Zelle", "slogan": "Permanent and Holiday Lighting", "knowsAbout": ["Govee permanent outdoor lights", "Permanent roofline lighting", "Christmas light installation", "Commercial holiday lighting", "HOA holiday lighting"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Lighting services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Permanent outdoor lighting", "url": "https://www.bwchristmaslights.com/permanent-lighting.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Govee permanent light installation", "url": "https://www.bwchristmaslights.com/govee-permanent-light-installation.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercial lighting", "url": "https://www.bwchristmaslights.com/commercial-lighting-baltimore.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "HOA and community lighting", "url": "https://www.bwchristmaslights.com/hoa-community-lighting.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Christmas light installation", "url": "https://www.bwchristmaslights.com/christmas-light-installation.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Halloween lighting", "url": "https://www.bwchristmaslights.com/halloween-lighting.html"}}]}}, {"@type": "WebSite", "@id": "https://www.bwchristmaslights.com/#website", "url": "https://www.bwchristmaslights.com/", "name": "Baltimore Washington Christmas Lights", "publisher": {"@id": "https://www.bwchristmaslights.com/#business"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you see the lights during the day?", "acceptedAnswer": {"@type": "Answer", "text": "They sit under the soffit or along the fascia, so they are far less noticeable than strung lights. An optional track gives them a cleaner, more built-in look."}}, {"@type": "Question", "name": "How long does installation take?", "acceptedAnswer": {"@type": "Answer", "text": "Plan on one or two days for a typical permanent lighting project. Larger or more complex buildings can take three."}}, {"@type": "Question", "name": "How much does permanent lighting cost?", "acceptedAnswer": {"@type": "Answer", "text": "Every project is quoted individually. Length of roofline, height and the shape of the building matter most. See what changes the cost."}}]}]}</script>
+</head><body>
+<header><div class="in"><a class="brand" href="index.html">Baltimore Washington<span>Christmas Lights</span><small>Permanent and Holiday Lighting</small></a><nav class="top" aria-label="Main"><a href="permanent-lighting.html">Permanent Lighting</a><a href="commercial-lighting-baltimore.html">Commercial</a><a href="hoa-community-lighting.html">Communities</a><a href="christmas-light-installation.html">Holiday</a><a href="our-work.html">Our Work</a><a href="service-areas.html">Areas</a><a href="about.html">About</a></nav><a class="tel" href="tel:+14102107421">(410) 210-7421</a><a class="btn" href="free-quote.html">Get A Quote</a><details class="menu"><summary aria-label="Menu"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 1.5h24M1 9h24M1 16.5h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><nav aria-label="Mobile"><a href="permanent-lighting.html">Permanent Lighting</a><a href="commercial-lighting-baltimore.html">Commercial</a><a href="hoa-community-lighting.html">Communities</a><a href="christmas-light-installation.html">Holiday</a><a href="our-work.html">Our Work</a><a href="service-areas.html">Areas</a><a href="about.html">About</a><a href="tel:+14102107421">Call (410) 210-7421</a></nav></details></div></header>
+<main>
+<section class="hero" style="--pos:62% 52%"><img src="images/warm-white-roofline-and-porch.jpg" srcset="images/warm-white-roofline-and-porch-900.jpg 900w, images/warm-white-roofline-and-porch.jpg 2000w" sizes="(max-width:760px) 100vw, 74vw" width="2000" height="1500" alt="Two-story home at night with warm white lights along the roofline, gable and porch columns" fetchpriority="high"><div class="txt"><div><h1>Permanent Outdoor Lighting, Beautifully Done</h1><p>Permanent architectural lighting and holiday displays, designed and installed from Baltimore to the Washington suburbs.</p><div class="acts"><a class="btn" href="free-quote.html">Request A Quote</a><a class="btn ln" href="tel:+14102107421">(410) 210-7421</a></div></div></div></section>
+<section class="facts"><div class="in"><div><b>One To Two Days</b><span>Typical permanent installation</span></div><div><b>Two-Year Warranty</b><span>On our workmanship</span></div><div><b>Any Color, Any Night</b><span>Controlled from your phone</span></div><div><b>Free Written Quotes</b><span>Designed around your property</span></div></div></section><section class="band"><div class="two mid"><div class="flow"><h2>Permanent Lighting, Made To Disappear By Day</h2><p>Small lights sit tight under the edge of your roof. By day you hardly notice them. After dark they wash the front of your home in soft white light and bring out its shape.</p><p>When an occasion calls for color, it takes a few taps. No ladders, no storage boxes, no tangled strands.</p><p class="more"><a href="permanent-lighting.html">Explore Permanent Lighting</a></p></div><figure class="shot"><img style=aspect-ratio:4/3 src="images/permanent-lights-on-brick.jpg" srcset="images/permanent-lights-on-brick-900.jpg 900w, images/permanent-lights-on-brick.jpg 1984w" sizes="(max-width:760px) 100vw, 50vw" width="1984" height="1060" alt="Home at night with permanent lights under the eaves washing light down a brick wall" loading="lazy"><figcaption>Permanent lighting on a home we installed</figcaption></figure></div></section><section class="band mist"><h2>What We Light</h2><div class="rows"><a href="permanent-lighting.html"><h3>Private Homes</h3><p>Rooflines, gables and entrances, lit to suit the architecture.</p><b>View Residential</b></a><a href="commercial-lighting-baltimore.html"><h3>Shops, Offices And Shopping Centers</h3><p>Buildings that look open, looked-after and worth walking up to.</p><b>View Commercial</b></a><a href="hoa-community-lighting.html"><h3>HOAs And Community Centers</h3><p>Entrances, clubhouses and shared spaces, with one written quote for the board.</p><b>View Communities</b></a><a href="christmas-light-installation.html"><h3>Holiday Displays</h3><p>Seasonal lighting we install, maintain, take down and store for you.</p><b>View Holiday</b></a></div></section><section class="band pine"><h2>From First Look To First Night</h2><ol class="steps"><li><h3>Consultation</h3><p>We look at the building, measure the rooflines and talk about how you want it to feel at night.</p></li><li><h3>Written Quote</h3><p>You see exactly which areas are included, with optional track priced separately.</p></li><li><h3>Installation</h3><p>Plan on one or two days. Larger projects can take three.</p></li><li><h3>Handover</h3><p>We test everything, connect the app and show you how to set colors and schedules.</p></li></ol></section><section class="duo"><a href="our-work.html"><img src="images/permanent-lights-red-and-white.jpg" srcset="images/permanent-lights-red-and-white-900.jpg 900w, images/permanent-lights-red-and-white.jpg 2000w" sizes="(max-width:760px) 100vw, 50vw" width="2000" height="1500" alt="Two-story brick and siding home at night with permanent lights along each roofline" loading="lazy"><div><h2>Ready For The Season</h2><p>Permanent lights set to red and white for December.</p><b>See Our Work</b></div></a><a href="christmas-light-installation.html"><img src="images/wrapped-trees-and-roofline.jpg" srcset="images/wrapped-trees-and-roofline-900.jpg 900w, images/wrapped-trees-and-roofline.jpg 2000w" sizes="(max-width:760px) 100vw, 50vw" width="2000" height="1500" alt="Brick home at night with a large tree wrapped in white lights and a lit roofline" loading="lazy"><div><h2>Holiday Displays</h2><p>Wrapped trees, rooflines, wreaths and garland, with takedown and storage included.</p><b>See Holiday Lighting</b></div></a></section><section class="band"><div class="two mid"><figure class="shot"><img style=aspect-ratio:4/3 src="images/permanent-lights-multicolor.jpg" srcset="images/permanent-lights-multicolor-900.jpg 900w, images/permanent-lights-multicolor.jpg 2000w" sizes="(max-width:760px) 100vw, 50vw" width="2000" height="1500" alt="Installer in a company sweatshirt looking up at a gable lit with permanent lights" loading="lazy"><figcaption>Checking a finished installation at dusk</figcaption></figure><div class="flow"><h2>Owner-Led From Design To Installation</h2><p>Every project is designed and overseen by the owners of the company, so the standard agreed at the consultation is the one you see on installation day.</p><p class="more"><a href="about.html">About The Company</a></p></div></div></section><section class="band "><h2>Areas We Serve</h2><p style="margin-top:14px">Choose your town. Close by but not listed? Call and ask.</p><ul class="towns"><li><a href="severna-park-md-outdoor-lighting.html">Severna Park</a></li><li><a href="upper-marlboro-md-outdoor-lighting.html">Upper Marlboro</a></li><li><a href="bowie-md-outdoor-lighting.html">Bowie</a></li><li><a href="annapolis-md-outdoor-lighting.html">Annapolis</a></li><li><a href="pasadena-md-outdoor-lighting.html">Pasadena</a></li><li><a href="columbia-md-outdoor-lighting.html">Columbia</a></li><li><a href="glen-burnie-md-outdoor-lighting.html">Glen Burnie</a></li><li><a href="baltimore-md-outdoor-lighting.html">Baltimore</a></li><li><a href="davidsonville-md-outdoor-lighting.html">Davidsonville</a></li><li><a href="towson-md-outdoor-lighting.html">Towson</a></li><li><a href="bethesda-md-outdoor-lighting.html">Bethesda</a></li></ul></section><section class="band"><div class="two"><h2>Common Questions</h2><div class="faq" style="margin-top:0"><details open><summary>Can you see the lights during the day?</summary><p>They sit under the soffit or along the fascia, so they are far less noticeable than strung lights. An optional track gives them a cleaner, more built-in look.</p></details><details><summary>How long does installation take?</summary><p>Plan on one or two days for a typical permanent lighting project. Larger or more complex buildings can take three.</p></details><details><summary>How much does permanent lighting cost?</summary><p>Every project is quoted individually. Length of roofline, height and the shape of the building matter most. <a href="blog-permanent-lighting-cost.html">See what changes the cost</a>.</p></details></div></div></section><section class="band end"><img src="images/warm-white-roofline-and-porch.jpg" srcset="images/warm-white-roofline-and-porch-900.jpg 900w, images/warm-white-roofline-and-porch.jpg 2000w" sizes="100vw" width="2000" height="1500" alt="" loading="lazy"><div><h2>See What Your Property Could Look Like</h2><p>Tell us about the building. We will come back with a design and a written quote, free of charge.</p><div class="acts"><a class="btn" href="free-quote.html">Request A Quote</a><a class="btn ln" href="tel:+14102107421">(410) 210-7421</a></div></div></section>
 </main>
-
-<div class="lights" id="strand2" aria-hidden="true"></div>
-<div class="orn" aria-hidden="true">🎄 ❄️ 🎁 ❄️ 🎄</div>
-<footer><div class="wrap">
-  <div><strong>Baltimore Washington Christmas Lighting</strong>, serving the Washington to Baltimore corridor</div>
-  <div>Part of the same team behind <a href="https://backintimepressurewashing.com" target="_blank" rel="noopener">Back In Time Pressure Washing</a></div>
-  <div>Phone: <a href="tel:+14102107421">(410) 210-7421</a> &nbsp;|&nbsp; Email: <a href="mailto:bwchristmaslights@gmail.com">bwchristmaslights@gmail.com</a></div>
-</div></footer>
-
-<script>
-document.querySelectorAll('.lights').forEach(function(s){var n=Math.max(14,Math.floor(innerWidth/38));
-for(var i=0;i<n;i++){var b=document.createElement('b');b.style.animationDelay=(i*70)+'ms';s.appendChild(b)}});
-var sn=document.querySelector('.snow');
-for(var j=0;j<40;j++){var f=document.createElement('i');f.textContent='❄';
-f.style.left=(Math.random()*100)+'%';f.style.fontSize=(9+Math.random()*14)+'px';f.style.opacity=.35+Math.random()*.5;
-f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';
-f.style.setProperty('--dx',(Math.random()*80-40)+'px');sn.appendChild(f)}
-</script>
-</body>
-</html>
+<footer class="site"><div class="in"><div><a class="brand" href="index.html">Baltimore Washington<span>Christmas Lights</span><small>Permanent and Holiday Lighting</small></a><p>Permanent and holiday lighting for homes, businesses and communities across central Maryland and the Washington suburbs.</p><p><a href="tel:+14102107421">(410) 210-7421</a><br><a href="mailto:BWChristmasLights@gmail.com">BWChristmasLights@gmail.com</a></p><p>A sister company of <a href="https://backintimepressurewashing.com">Back In Time Pressure Washing</a> and <a href="https://allaboutpressurewashingllc.com">All About Pressure Washing</a></p></div>
+<div><h3>Services</h3><ul><li><a href="permanent-lighting.html">Permanent Lighting</a></li><li><a href="govee-permanent-light-installation.html">Govee Installation</a></li><li><a href="commercial-lighting-baltimore.html">Commercial Lighting</a></li><li><a href="hoa-community-lighting.html">Community Lighting</a></li><li><a href="christmas-light-installation.html">Christmas Lights</a></li><li><a href="halloween-lighting.html">Halloween Lighting</a></li></ul></div>
+<div><h3>Areas</h3><ul><li><a href="severna-park-md-outdoor-lighting.html">Severna Park</a></li><li><a href="upper-marlboro-md-outdoor-lighting.html">Upper Marlboro</a></li><li><a href="bowie-md-outdoor-lighting.html">Bowie</a></li><li><a href="annapolis-md-outdoor-lighting.html">Annapolis</a></li><li><a href="pasadena-md-outdoor-lighting.html">Pasadena</a></li><li><a href="columbia-md-outdoor-lighting.html">Columbia</a></li><li><a href="glen-burnie-md-outdoor-lighting.html">Glen Burnie</a></li><li><a href="baltimore-md-outdoor-lighting.html">Baltimore</a></li><li><a href="davidsonville-md-outdoor-lighting.html">Davidsonville</a></li><li><a href="towson-md-outdoor-lighting.html">Towson</a></li><li><a href="bethesda-md-outdoor-lighting.html">Bethesda</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="about.html">About Us</a></li><li><a href="our-work.html">Our Work</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="faq.html">Questions</a></li><li><a href="blog.html">Lighting Tips</a></li><li><a href="free-quote.html">Free Quote</a></li></ul></div></div></footer>
+</body></html>
