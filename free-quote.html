@@ -64,21 +64,35 @@ x.setRequestHeader('Content-Type','application/x-www-form-urlencoded');x.setRequ
 x.onload=function(){var r={};try{r=JSON.parse(x.responseText)}catch(_){}done(r.response==='OK')};x.onerror=x.ontimeout=function(){done(false)};x.send(p.toString())});})();
 </script>
 <script>
-/* Address lookup: State of Maryland's public address service. If it is ever down, people just type as normal. */
+/* Address lookup: public address services for Maryland, Virginia and D.C. If one is down, the others still answer, and people can always just type. */
 (function(){var i=document.getElementById('q-street'),l=document.getElementById('q-list'),town=document.getElementById('q-town'),zip=document.getElementById('q-zip'),t,n=0,at=-1,items=[],got=null;
-var U='https://mdgeodata.md.gov/imap/rest/services/GeocodeServices/MD_MultiroleLocator/GeocodeServer/suggest?f=json&maxSuggestions=12&text=';
+var E='/GeocodeServer/suggest?f=json&maxSuggestions=12&text=',SRC=[
+['MD','https://mdgeodata.md.gov/imap/rest/services/GeocodeServices/MD_MultiroleLocator'+E,4],
+['DC','https://photon.komoot.io/api/?limit=8&layer=house&bbox=-77.12,38.79,-76.9,39.0&q=',3],
+['VA','https://vginmaps.vdem.virginia.gov/arcgis/rest/services/Geocoding/VGIN_Composite_Locator'+E,2]];
+var AB={street:'st',avenue:'ave',road:'rd',drive:'dr',lane:'ln',court:'ct',place:'pl',boulevard:'blvd',circle:'cir',terrace:'ter',parkway:'pkwy',highway:'hwy',square:'sq',crossing:'xing',northwest:'nw',northeast:'ne',southwest:'sw',southeast:'se',north:'n',south:'s',east:'e',west:'w'};
+function norm(x){return x.toLowerCase().replace(/[.,]/g,' ').trim().split(/\s+/).map(function(w){return AB[w]||w}).join(' ')}
+function cap(x){return x.toLowerCase().replace(/(^|[\s-])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/\b(Nw|Ne|Sw|Se)\b/g,function(m){return m.toUpperCase()})}
+function dcs(x){return x.replace(/ (Northwest|Northeast|Southwest|Southeast)$/,function(m,q){return ' '+{Northwest:'NW',Northeast:'NE',Southwest:'SW',Southeast:'SE'}[q]})}
 function shut(){l.hidden=true;at=-1;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant')}
+function open(){l.hidden=false;at=-1;i.setAttribute('aria-expanded','true');
+  if(matchMedia('(pointer:coarse)').matches){var h=document.querySelector('header'),want=(h?h.getBoundingClientRect().height:0)+44,y=i.getBoundingClientRect().top;if(Math.abs(y-want)>60)scrollBy({top:y-want,behavior:'smooth'})}}
 function mark(k){at=k;[].forEach.call(l.children,function(c,x){c.setAttribute('aria-selected',x===k)});if(k>-1)i.setAttribute('aria-activedescendant',l.children[k].id);else i.removeAttribute('aria-activedescendant')}
 function pick(k){var a=items[k];n++;clearTimeout(t);i.value=a[0];town.value=a[1];zip.value=a[2];got=a;[i,town,zip].forEach(function(e){e.removeAttribute('aria-invalid')});shut();
   var next=[].filter.call(document.querySelectorAll('#q-name,#q-phone,#q-email'),function(e){return !e.value})[0]||document.getElementById('q-msg');if(matchMedia('(pointer:fine)').matches)next.focus();else i.blur()}
-function draw(r,road){items=[];var seen={},num=(/^\d+\S*/.exec(i.value.trim())||[''])[0];(r.suggestions||[]).forEach(function(s){var m=/^([^,]+), ([^,]+), (?:MD|Maryland), (\d{5})$/i.exec((s.text||'').replace(/ \([^)]*\)/g,''));if(!m)return;if(!/^\d+[A-Z]?(?: 1\/2)? /i.test(m[1])){if(!road)return;m[1]=num+' '+m[1]}var k=(m[1]+m[2]+m[3]).toLowerCase();if(seen[k]||items.length>4)return;seen[k]=1;items.push([m[1],m[2],m[3]])});
-  if(!items.length&&!road)return draw(r,true);
-  l.textContent='';items.forEach(function(a,k){var e=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');e.id='q-opt'+k;e.setAttribute('role','option');b.textContent=a[0];s.textContent=a[1]+', MD '+a[2];e.appendChild(b);e.appendChild(s);
+/* each service's answer -> [street, town, zip, state, roadOnly] */
+function read(st,r,num){var out=[];if(st==='DC'){(r.features||[]).forEach(function(f){var p=f.properties||{};if(p.state==='District of Columbia'&&p.housenumber&&p.street&&/^\d{5}/.test(p.postcode||''))out.push([p.housenumber+' '+dcs(p.street),'Washington',p.postcode.slice(0,5),st,false])});return out}
+  (r.suggestions||[]).forEach(function(s){var m=/^([^,]+), ([^,]+), (?:MD|Maryland|VA|Virginia), (\d{5})$/i.exec((s.text||'').replace(/ \([^)]*\)/g,''));if(!m)return;if(st==='VA'&&!/^(201|22[0-3])/.test(m[3]))return;var road=!/^\d+[A-Z]?(?: 1\/2)? /i.test(m[1]),str=(road?num+' ':'')+m[1];out.push([st==='VA'?cap(str):str,st==='VA'?cap(m[2]):m[2],m[3],st,road])});return out}
+function draw(ans,v){var num=(/^\d+\S*/.exec(v)||[''])[0],q=norm(v),all=[],seen={};
+  SRC.forEach(function(s,x){var got=ans[x]||[],full=got.filter(function(a){return !a[4]}),c=0;(full.length?full:s[0]==='MD'?got:[]).forEach(function(a){var k=norm(a[0]+' '+a[2]);if(seen[k])return;seen[k]=1;var f=norm(a.slice(0,2).join(' ')),raw=a.slice(0,2).join(' ').toLowerCase(),top=f.indexOf(q)===0||raw.indexOf(v.toLowerCase())===0||q.indexOf(f)===0,hit=top||q.indexOf(norm(a[0]))===0,o=norm(a[0]).split(' ')[0]===num.toLowerCase();if(!hit&&s[0]!=='MD')return;if(c++<s[2])all.push([(a[4]?4:0)+(top?0:hit?1:o?2:3),all.length,a])})});
+  all.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});items=all.slice(0,6).map(function(a){return a[2]});
+  l.textContent='';items.forEach(function(a,k){var e=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');e.id='q-opt'+k;e.setAttribute('role','option');b.textContent=a[0];s.textContent=a[1]+', '+a[3]+' '+a[2];e.appendChild(b);e.appendChild(s);
     e.addEventListener('mousedown',function(v){v.preventDefault()});e.addEventListener('click',function(){pick(k)});l.appendChild(e)});
-  if(items.length&&document.activeElement===i){l.hidden=false;at=-1;i.setAttribute('aria-expanded','true')}else shut()}
-i.addEventListener('input',function(){clearTimeout(t);var v=i.value.trim(),me=++n;if(got){if(town.value===got[1])town.value='';if(zip.value===got[2])zip.value='';got=null}if(!/^\d+\S*\s+\S/.test(v))return shut();i.setAttribute('autocomplete','off');
-  t=setTimeout(function(){fetch(U+encodeURIComponent(v),{referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(r){if(me===n)draw(r)}).catch(function(){if(me===n)shut()})},160)});
-i.addEventListener('keydown',function(e){if(l.hidden)return;var c=items.length;if(e.key==='ArrowDown'){e.preventDefault();mark((at+1)%c)}else if(e.key==='ArrowUp'){e.preventDefault();mark((at+c-(at<0?0:1))%c)}else if(e.key==='Enter'){e.preventDefault();pick(at<0?0:at)}else if(e.key==='Escape')shut()});
+  if(items.length&&document.activeElement===i)open();else shut()}
+function hint(){items=[];l.textContent='';var e=document.createElement('li');e.className='tip';e.setAttribute('role','presentation');e.textContent='Start with the house number, like 100 Main St';e.addEventListener('mousedown',function(v){v.preventDefault()});l.appendChild(e);if(document.activeElement===i)open()}
+i.addEventListener('input',function(){clearTimeout(t);var v=i.value.trim(),me=++n;if(got){if(town.value===got[1])town.value='';if(zip.value===got[2])zip.value='';got=null}if(/^[a-z]{3}/i.test(v))return hint();if(!/^\d+\S*\s+\S/.test(v))return shut();i.setAttribute('autocomplete','off');
+  t=setTimeout(function(){var ans=[];SRC.forEach(function(s,x){fetch(s[1]+encodeURIComponent(v),{referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(r){if(me!==n)return;ans[x]=read(s[0],r,(/^\d+\S*/.exec(v)||[''])[0]);draw(ans,v)}).catch(function(){})})},200)});
+i.addEventListener('keydown',function(e){if(l.hidden||!items.length)return;var c=items.length;if(e.key==='ArrowDown'){e.preventDefault();mark((at+1)%c)}else if(e.key==='ArrowUp'){e.preventDefault();mark((at+c-(at<0?0:1))%c)}else if(e.key==='Enter'){e.preventDefault();pick(at<0?0:at)}else if(e.key==='Escape')shut()});
 i.addEventListener('blur',function(){n++;clearTimeout(t);setTimeout(shut,120)});
 })();
 </script>
